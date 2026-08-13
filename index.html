@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Task Assignment Form</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f2f2f2;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:30px;
+}
+
+.container{
+    width:850px;
+    background:#fff;
+    border-radius:10px;
+    box-shadow:0 0 20px rgba(0,0,0,.15);
+    overflow:hidden;
+}
+
+.header{
+    padding:30px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}
+
+.header h1{
+    color:#2f3b52;
+}
+
+form{
+    padding:30px;
+}
+
+.row{
+    display:flex;
+    gap:20px;
+}
+
+.group{
+    flex:1;
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    font-weight:bold;
+    margin-bottom:8px;
+}
+
+input,textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    outline:none;
+    font-size:15px;
+}
+
+input:focus,
+textarea:focus{
+    border-color:#2ecc71;
+}
+
+small{
+    color:gray;
+}</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<h1>Task Assignment Form</h1>
+</div>
+
+<form id="taskForm">
+
+<label>Employee Name</label>
+
+<div class="row">
+
+<div class="group">
+<input type="text" id="fname" placeholder="First Name" required>
+<small>First Name</small>
+</div>
+
+<div class="group">
+<input type="text" id="lname" placeholder="Last Name" required>
+<small>Last Name</small>
+</div>
+
+</div>
+
+<label>Manager Name</label>
+
+<div class="row">
+
+<div class="group">
+<input type="text" id="manager1" placeholder="First Name" required>
+<small>First Name</small>
+</div>
+
+<div class="group">
+<input type="text" id="manager2" placeholder="Last Name" required>
+<small>Last Name</small>
+</div>
+
+</div><label>Task</label>
+
+<div class="group">
+    <input type="text" id="task" placeholder="Enter Task" required>
+</div>
+
+<label>Task ID</label>
+
+<div class="group">
+    <input type="number" id="taskid" placeholder="ex: 3" required>
+</div>
+
+<label>Status</label>
+
+<div class="group">
+
+<label style="font-weight:normal;">
+<input type="radio" name="status" value="Not Started" checked>
+Not Started
+</label>
+
+<label style="font-weight:normal;">
+<input type="radio" name="status" value="In Progress">
+In Progress
+</label>
+
+<label style="font-weight:normal;">
+<input type="radio" name="status" value="Done">
+Done
+</label>
+
+<label style="font-weight:normal;">
+<input type="radio" name="status" value="Awaiting Feedback">
+Awaiting Feedback
+</label>
+
+</div>
+
+<label>Additional Notes</label>
+
+<div class="group">
+<textarea id="notes" rows="6" placeholder="Type here..."></textarea>
+</div>
+
+<label>Instructions</label>
+
+<div class="group">
+<textarea id="instructions" rows="4"></textarea>
+</div>
+
+<button type="submit" class="submit">
+Submit
+</button><style>
+
+.submit{
+    width:180px;
+    display:block;
+    margin:30px auto 0;
+    padding:14px;
+    background:#16a34a;
+    color:white;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.submit:hover{
+    background:#15803d;
+}
+
+</style>
+
+<script>
+
+document.getElementById("taskForm").addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    let fname=document.getElementById("fname").value.trim();
+    let lname=document.getElementById("lname").value.trim();
+    let manager1=document.getElementById("manager1").value.trim();
+    let manager2=document.getElementById("manager2").value.trim();
+    let task=document.getElementById("task").value.trim();
+    let taskid=document.getElementById("taskid").value.trim();
+
+    if(fname=="" || lname=="" || manager1=="" || manager2=="" || task=="" || taskid==""){
+        alert("Iltimos barcha maydonlarni to'ldiring!");
+        return;
+    }
+
+    alert("✅ Task muvaffaqiyatli yuborildi!");
+
+    document.getElementById("taskForm").reset();
+
+});
+
+</script>
+
+</form>
+
+</div>
+
+</body>
+</html><label>Priority</label>
+
+<div class="group">
+
+<select id="priority" required>
+
+<option value="">-- Select Priority --</option>
+
+<option>Low</option>
+
+<option>Medium</option>
+
+<option>High</option>
+
+<option>Urgent</option>
+
+</select>
+
+</div>
+
+<label>Deadline</label>
+
+<div class="group">
+<input type="date" id="deadline" required>
+</div>
+
+<label>Department</label>
+
+<div class="group">
+<input type="text" id="department" placeholder="Department Name">
+</div>
+
+<label>Email</label>
+
+<div class="group">
+<input type="email" id="email" placeholder="example@gmail.com">
+</div>
